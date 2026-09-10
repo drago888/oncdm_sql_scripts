@@ -1211,7 +1211,12 @@ where udf_get_domain_cd("id"||'_') not in ('VW'); --  WHERE "type" = 'reference_
 -- Interim View
 -- update ref_link to be null
 update wanlim.rft_xls_poc_jstree_attrs
-set "href" = './data_element.html'
+set "href" = case when "type" = 'sub_domain'
+                  then './subdomain.html'
+                  when "type" = 'domain'
+                  then './domain.html'
+                  else  './data_element.html'
+            end
 where udf_get_domain_cd("id"||'_') in ('VW');
 
 commit;
