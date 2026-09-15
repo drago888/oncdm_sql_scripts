@@ -107,8 +107,9 @@ begin
        execute immediate p_sql_stmt;
        execute immediate 'commit'; 
        
-       execute immediate p_sql_stmt;
-       execute immediate 'commit'; 
+       -- do not populate data_element_sort_key for rft_xls_metadata_det_interim_vw table
+       
+       if  p_table_name_lists(i) <> 'rft_xls_metadata_det_interim_vw' then
        
        p_sql_stmt := 'MERGE INTO ' || p_schema_name || '.' || p_table_name_lists(i) || ' aa
                       USING (   
@@ -146,6 +147,8 @@ begin
                         
        execute immediate p_sql_stmt;
        execute immediate 'commit'; 
+       
+       end if;
    END LOOP;
 end;
 /
