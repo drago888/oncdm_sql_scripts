@@ -92,7 +92,7 @@ end;
 
 -- create a workshop image backup before refresh
 --CREATE TABLE wanlim.rft_xls_metadata_det_workshop_25 AS SELECT * FROM wanlim.rft_xls_metadata_det;
-CREATE TABLE wanlim.rft_xls_metadata_det_workshop_XX AS SELECT * FROM wanlim.rft_xls_metadata_det;
+--CREATE TABLE wanlim.rft_xls_metadata_det_workshop_XX AS SELECT * FROM wanlim.rft_xls_metadata_det;
 
 -- copy SB final detail table to own schema
 DROP TABLE wanlim.rft_xls_metadata_det PURGE;
@@ -984,7 +984,7 @@ from
     -- ORDER BY sort_key, domain_cd, sub_domain_cd, element_cd;
     ORDER BY domain_sort_key, sub_domain_sort_key, sort_key
 )
-where "Level1-Key" not in ('VW');
+where "Level1-Key" not in ('IV');
 
 -- jstree_hierarchy.csv. After generated csv, remove all columns except Level1-Key, Level2-Key, Level3-Key
 -- Interim View
@@ -1000,7 +1000,7 @@ from
     -- ORDER BY sort_key, domain_cd, sub_domain_cd, element_cd;
     ORDER BY domain_sort_key, sub_domain_sort_key, sort_key
 )
-where "Level1-Key" in ('VW');
+where "Level1-Key" in ('IV');
 
 --SELECT * FROM wanlim.rft_xls_metadata_det WHERE source_name IN ('ONCDM') AND link_key IS NOT NULL AND link_key NOT IN ('-', 'WIP');
 
@@ -1205,7 +1205,7 @@ COMMIT;
 -- to generate jstree_attrs.csv
 -- ONCDM
 SELECT * FROM wanlim.rft_xls_poc_jstree_attrs
-where udf_get_domain_cd("id"||'_') not in ('VW'); --  WHERE "type" = 'reference_link';
+where udf_get_domain_cd("id"||'_') not in ('IV'); --  WHERE "type" = 'reference_link';
 
 -- to generate jstree_attrs.csv
 -- Interim View
@@ -1217,12 +1217,12 @@ set "href" = case when "type" = 'sub_domain'
                   then './domain.html'
                   else  './data_element.html'
             end
-where udf_get_domain_cd("id"||'_') in ('VW');
+where udf_get_domain_cd("id"||'_') in ('IV');
 
 commit;
 
 SELECT * FROM wanlim.rft_xls_poc_jstree_attrs
-where udf_get_domain_cd("id"||'_') in ('VW'); --  WHERE "type" = 'reference_link';
+where udf_get_domain_cd("id"||'_') in ('IV'); --  WHERE "type" = 'reference_link';
 
 SELECT * FROM wanlim.rft_xls_poc_jstree_attrs
 where "name" like '%BSA%';

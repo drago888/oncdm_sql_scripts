@@ -3323,38 +3323,38 @@ order by udf_gen_element_cd(*/
 -- poc_domain.xml (ONCDM)
 select * 
 from rft_xls_poc_domain_table
-where domain_id not in ('VW');
+where domain_id not in ('IV');
 
 -- poc_domain.xml (Interim View)
 select * 
 from rft_xls_poc_domain_table
-where domain_id in ('VW');
+where domain_id in ('IV');
 --order by domain_id;
 
 -- Query Result 11
 -- poc_subdomain.xml (ONCDM)
 select *
 from rft_xls_poc_sub_domain_table
-where parent_id not in ('VW');
+where parent_id not in ('IV');
 
 -- poc_subdomain.xml (Interim View)
 select *
 from rft_xls_poc_sub_domain_table
-where parent_id in ('VW');
+where parent_id in ('IV');
 --order by udf_gen_subdomain_cd(sub_domain_id, 5);
 
 -- Query Result 12
 -- poc_element.xml (ONCDM)
 select *
 from rft_xls_poc_element_table
-where domain_cd not in ('VW')
+where domain_cd not in ('IV')
 -- added by NKL on 20260126. This is only required if there's updates done to the table as updates will mess up the order
 order by domain_sort_key, sub_domain_sort_key, sort_key, domain_cd, sub_domain_cd, element_cd;
 
 -- poc_element.xml (Interim View)
 select *
 from rft_xls_poc_element_table
-where domain_cd in ('VW')
+where domain_cd in ('IV')
 -- added by NKL on 20260126. This is only required if there's updates done to the table as updates will mess up the order
 order by domain_sort_key, sub_domain_sort_key, sort_key, domain_cd, sub_domain_cd, element_cd;
 
@@ -3366,13 +3366,13 @@ order by domain_sort_key, sub_domain_sort_key, sort_key, domain_cd, sub_domain_c
 -- poc_rs.xml (ONCDM)
 select * 
 from RFT_XLS_POC_RELATIONSHIP
-where DOMAIN_CD not in ('VW')
+where DOMAIN_CD not in ('IV')
 order by element_cd;
 
 -- poc_rs.xml (Interim View)
 select * 
 from RFT_XLS_POC_RELATIONSHIP
-where DOMAIN_CD in ('VW')
+where DOMAIN_CD in ('IV')
 order by element_cd;
 
 /*

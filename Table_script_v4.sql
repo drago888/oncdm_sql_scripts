@@ -250,11 +250,18 @@ select *
 from saybeetan.rft_xls_metadata_det_interim_vw;
 
 ----Populate Domain and SubDomain reference table-----------------------------------------
-create table saybeetan.rft_dai_domain_code_20260721 as
+create table saybeetan.rft_dai_domain_code_20260918 as
 select *
 from saybeetan.rft_dai_domain_code;
 
 --truncate table saybeetan.rft_dai_domain_code;
+
+----- Populate interim table -----------------
+create table saybeetan.rft_xls_Metadata_det_interim_vw_20260918 as
+select *
+from saybeetan.rft_xls_Metadata_det_interim_vw;
+
+--truncate table saybeetan.rft_xls_Metadata_det_interim_vw;
 
 ------------------------------------------------------------------------------------------
 --  **********************************************************************************
@@ -394,6 +401,16 @@ where initial_load_date is null;
 commit;
 
 select *
+from saybeetan.rft_xls_metadata_det_interim_vw
+where initial_load_date is null;
+
+update saybeetan.rft_xls_metadata_det_interim_vw
+set initial_load_date = sysdate
+where initial_load_date is null;
+
+commit;
+
+select *
 from saybeetan.rft_xls_Metadata_det_person
 where initial_load_date > load_date;
 
@@ -497,7 +514,28 @@ update saybeetan.rft_dai_domain_code
 set load_date = initial_load_date
 where load_date is null;
 
+select *
+from saybeetan.rft_xls_Metadata_det_interim_vw   
+where initial_load_date > load_date;
+
+update saybeetan.rft_xls_Metadata_det_interim_vw  
+set initial_load_date = sysdate
+where initial_load_date > load_date;
+
+select *
+from saybeetan.rft_xls_Metadata_det_interim_vw   
+where load_date is null;
+
+update saybeetan.rft_xls_Metadata_det_interim_vw  
+set load_date = initial_load_date
+where load_date is null;
+
+/*
+update saybeetan.rft_xls_Metadata_det_interim_vw  
+set load_date = sysdate;
+
 commit;
+*/
 
 
 -- end of addition
@@ -861,12 +899,14 @@ inner join
     on a.domain_cd = b.domain_cd
 order by a.domain_cd;
 
+/*
 update saybeetan.rft_dai_domain_code  
 set domain_desc = 'Demographics and administrative information about a person independent of a specific health-related context.'
 where domain_cd = 'A'
     and domain_desc is null;
 
 commit;
+*/
 
 --          saybeetan.rft_dai_domain_code    
 select *
