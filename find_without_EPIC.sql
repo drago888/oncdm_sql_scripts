@@ -3,6 +3,10 @@ CREATE OR REPLACE TYPE tables_array AS VARRAY(20) OF VARCHAR2(200);
 SET SERVEROUTPUT ON;
 show errors
 
+/*
+This script will get any source system Ref not starting with EPIC
+*/
+
 DECLARE
     p_schema_name       VARCHAR2(100) := 'saybeetan';
     p_table_name_lists  tables_array;

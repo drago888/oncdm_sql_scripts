@@ -17,7 +17,7 @@ begin
                                         
     --p_table_name_lists := tables_array('rft_xls_metadata_det_operation_test');
   
-   -- below is commented out as we only want to update the biz_element_cd once
+   -- below is commented out as we only want to update the biz_element_name once
    -- update biz_element_name for dlwb = '3'
    /*
    FOR i in 1 .. p_table_name_lists.count LOOP 
@@ -74,7 +74,7 @@ begin
        
        -- update all create by to ARIS IM
    
-       p_sql_stmt := 'UPDATE ' || p_schema_name || '.' || p_table_name_lists(i) || ' set created_by = ''ARIS IM'' WHERE DLWB in (''1'',''2'',''3'') and source_name = ''ONCDM''';    
+       p_sql_stmt := 'UPDATE ' || p_schema_name || '.' || p_table_name_lists(i) || ' set created_by = ''IM'' WHERE DLWB in (''1'',''2'',''3'') and source_name = ''ONCDM''';    
                         
        execute immediate p_sql_stmt;
        execute immediate 'commit'; 
@@ -88,7 +88,7 @@ begin
        
        -- update all LAST_UPDATED_BY to ARIS IM if last_update_date is not null
    
-       p_sql_stmt := 'UPDATE ' || p_schema_name || '.' || p_table_name_lists(i) || ' set  LAST_UPDATED_BY = ''ARIS IM'' WHERE DLWB in (''1'',''2'',''3'') and source_name = ''ONCDM'' and LAST_UPDATE_DATE is not null';    
+       p_sql_stmt := 'UPDATE ' || p_schema_name || '.' || p_table_name_lists(i) || ' set  LAST_UPDATED_BY = ''IM'' WHERE DLWB in (''1'',''2'',''3'') and source_name = ''ONCDM'' and LAST_UPDATE_DATE is not null';    
                         
        execute immediate p_sql_stmt;
        execute immediate 'commit'; 
